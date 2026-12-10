@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tự Do Xác Thực — Triển lãm tương tác một chạm</title>
+<meta name="description" content="Triển lãm tương tác năm phòng về môi trường thuật toán, áp lực tự thân và kiệt sức học tập ở học sinh THPT. Đề tài NCKH 2026–2027, giáo dục tâm lý học đường.">
+<meta name="theme-color" content="#F5F2EB">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap&subset=vietnamese" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="vendor/gsap.min.js"></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+
+<!-- Thanh đầu trang: yên tĩnh, không menu rườm rà -->
+<header class="hud hud-top">
+  <a class="brand" href="#" id="brandHome" aria-label="Về sảnh mở đầu">Tự Do Xác Thực</a>
+  <div class="hud-actions">
+    <button class="link-btn" id="openZen" type="button">Dấu lặng 60 giây</button>
+    <button class="link-btn link-btn-ink" id="openDossier" type="button">Hồ sơ Hội đồng</button>
+  </div>
+</header>
+
+<main class="stage" id="stage">
+
+  <!-- ======================================================================
+       SẢNH MỞ ĐẦU (PHÒNG 0)
+       ====================================================================== -->
+  <section class="room is-active" id="room-0" data-name="Mở đầu" aria-label="Sảnh mở đầu">
+    <svg class="cover-art" id="coverArt" viewBox="-460 -460 920 920" aria-hidden="true"></svg>
+    <div class="cover-copy">
+      <p class="whisper" data-in>Triển lãm tương tác 5 phòng về môi trường thuật toán và áp lực tự thân (N = 263)</p>
+      <h1 class="cover-title">
+        <span class="line"><span>Bạn có thật sự</span></span>
+        <span class="line"><span>chọn điều bạn</span></span>
+        <span class="line"><span>đang làm?</span></span>
+      </h1>
+      <p class="cover-sub" data-in>Không cần vội. Mỗi căn phòng mở ra một lát cắt tâm lý bằng chính thao tác tay của bạn — khoảng hai phút trải nghiệm chậm.</p>
+      <div class="cover-cta" data-in>
+        <button class="btn-primary" id="startBtn" type="button">Bước vào phòng 1</button>
+        <span class="cover-hint">Dùng chuột hoặc chạm tay; phím mũi tên để qua phòng</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       PHÒNG 1: CHIẾC LỒNG THUẬT TOÁN
+       ====================================================================== -->
+  <section class="room" id="room-1" data-name="Chiếc lồng thuật toán" aria-label="Phòng 1, Chiếc lồng thuật toán">
+    <div class="room-head">
+      <p class="whisper" id="cageWhisper" data-in>Phòng 1 — Cách luồng đề xuất khuếch đại một thoáng lo âu (Thang B: M = 3,52 / 5,00)</p>
+      <h2 class="room-title"><span class="line"><span id="cageTitle">Đưa chuột dừng lại ở một suy nghĩ.</span></span></h2>
+      <p class="room-sub" id="cageSub" data-in>Thuật toán không biết điều gì tốt cho bạn — nó chỉ nhân bản bất cứ thứ gì giữ mắt bạn đứng yên lâu nhất. Bạn có thể chuyển sang khung khác để thử đổi luồng.</p>
+    </div>
+
+    <div class="frames" id="frames">
+      <button class="frame frame-a" type="button" data-phrase="Mình đang tụt lại phía sau" data-note="Luồng FOMO thành tích: chỉ một giây nán lại xem điểm chuẩn cũng đủ gọi hàng chục bài khoe điểm vây kín màn hình.">
+        <span class="frame-index">Suy nghĩ thoáng qua I</span>
+        <span class="frame-quote">“Mình đang tụt lại phía sau.”</span>
+      </button>
+      <button class="frame frame-b" type="button" data-phrase="Ai cũng ôn hiệu quả hơn mình" data-note="Luồng vlog học xuyên đêm: biến lát cắt được dựng kỹ của người lạ thành chuẩn mực bình thường giả tạo.">
+        <span class="frame-index">Suy nghĩ thoáng qua II</span>
+        <span class="frame-quote">“Ai cũng ôn hiệu quả hơn mình.”</span>
+      </button>
+      <button class="frame frame-c" type="button" data-phrase="Nghỉ lúc này là có lỗi với bản thân" data-note="Luồng tự bóc lột êm ái: khiến giờ nghỉ ngơi hợp lý cũng mang cảm giác tội lỗi như đang trốn chạy.">
+        <span class="frame-index">Suy nghĩ thoáng qua III</span>
+        <span class="frame-quote">“Nghỉ lúc này là có lỗi với bản thân.”</span>
+      </button>
+    </div>
+
+    <div class="spot" id="spot" aria-hidden="true"></div>
+
+    <svg class="orbit" id="orbit" aria-hidden="true">
+      <defs>
+        <path id="ringPath1" d="M -204 0 A 204 204 0 1 1 204 0 A 204 204 0 1 1 -204 0"/>
+        <path id="ringPath2" d="M -244 0 A 244 244 0 1 0 244 0 A 244 244 0 1 0 -244 0"/>
+      </defs>
+      <g id="orbitG">
+        <g id="ring1"><text class="orbit-text"><textPath href="#ringPath1" id="tp1"></textPath></text></g>
+        <g id="ring2"><text class="orbit-text orbit-text-2"><textPath href="#ringPath2" id="tp2"></textPath></text></g>
+      </g>
+    </svg>
+
+    <div class="hold-wrap" id="holdWrap">
+      <button class="hold" id="holdBtn" type="button" aria-label="Nhấn giữ 2 giây để tự tay ngắt luồng">
+        <svg viewBox="0 0 88 88" aria-hidden="true">
+          <circle class="hold-track" cx="44" cy="44" r="37"/>
+          <circle class="hold-prog" id="holdProg" cx="44" cy="44" r="37" transform="rotate(-90 44 44)"/>
+        </svg>
+        <span id="holdLabel">Giữ</span>
+      </button>
+      <p class="hold-note" id="holdNote">Nhấn giữ chuột (hoặc phím Cách) đủ 2 giây để tự tay ngắt luồng đề xuất.</p>
+    </div>
+
+    <div class="cage-after" id="cageAfter" hidden>
+      <button class="link-btn" id="replayCage" type="button">Thử lại cảm giác chiếc lồng</button>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       PHÒNG 2: KÍNH SOI NGỤY TÍN (X-RAY LENS)
+       ====================================================================== -->
+  <section class="room" id="room-2" data-name="Kính soi Ngụy tín" aria-label="Phòng 2, Kính soi Ngụy tín">
+    <div class="xray-layout">
+      <div class="xray-side">
+        <p class="whisper" data-in>Phòng 2 — Khoảng cách giữa lời tự nhủ và cơ chế tâm lý ẩn</p>
+        <h2 class="room-title">
+          <span class="line"><span>Ba câu tự nhủ</span></span>
+          <span class="line"><span>tưởng như tự do.</span></span>
+        </h2>
+        <p class="room-sub" data-in>Áp lực kiểu mới hiếm khi mang gương mặt cưỡng bức. Rê kính soi lên tờ bản thảo bên cạnh để đọc lớp phân tích nằm dưới giọng nói quen thuộc.</p>
+
+        <div class="plate-tabs" id="plateTabs" role="tablist" aria-label="Chọn bản thảo tự thoại">
+          <button type="button" role="tab" aria-selected="true" data-idx="0">
+            <span class="tab-num">Bản thảo 01</span>
+            <span class="tab-title">Thức thêm lúc 2 giờ sáng</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-idx="1">
+            <span class="tab-num">Bản thảo 02</span>
+            <span class="tab-title">Lướt xem điểm cao lấy động lực</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-idx="2">
+            <span class="tab-num">Bản thảo 03</span>
+            <span class="tab-title">Chiếc mặt nạ “mình vẫn ổn”</span>
+          </button>
+        </div>
+
+        <button class="link-btn" id="toggleFullXray" type="button" aria-pressed="false">Mở toàn bộ lớp X-quang</button>
+      </div>
+
+      <div class="xray-stage">
+        <article class="ms-card" id="msCard" aria-label="Tờ bản thảo soi X-quang">
+          <!-- Lớp giấy kem bên trên -->
+          <div class="ms-paper">
+            <div class="ms-meta">
+              <span id="msNo">Bản thảo 01 trên 03</span>
+              <span id="msScene">Lời tự nhủ lúc 02:00 sáng</span>
+            </div>
+            <blockquote class="ms-quote" id="msQuote"></blockquote>
+            <div class="ms-foot">
+              <span id="msSurface">Bề mặt ý thức: Tự chủ học tập</span>
+              <span class="ms-guide">Rê chuột hoặc chạm kéo trên tờ giấy để soi</span>
+            </div>
+          </div>
+
+          <!-- Lớp X-quang nền mực bên dưới -->
+          <div class="ms-xray" id="msXray">
+            <div class="ms-meta">
+              <span id="xrTheory">Byung-Chul Han (2010/2015)</span>
+              <span class="num" id="xrStat">Thang D: M = 3,06 · SD = 0,69</span>
+            </div>
+            <div class="xr-body">
+              <h3 class="xr-title" id="xrTitle"></h3>
+              <p class="xr-desc" id="xrDesc"></p>
+            </div>
+            <div class="ms-foot">
+              <span id="xrVoice"></span>
+            </div>
+          </div>
+
+          <!-- Vòng kính ngắm mảnh -->
+          <div class="ms-ring" id="msRing" aria-hidden="true"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       PHÒNG 3: SỢI DÂY CỘNG HƯỞNG (N = 263)
+       ====================================================================== -->
+  <section class="room" id="room-3" data-name="Sợi dây cộng hưởng" aria-label="Phòng 3, Sợi dây cộng hưởng">
+    <div class="split">
+      <div class="split-copy">
+        <p class="whisper" data-in>Phòng 3 — Dữ liệu thực nghiệm trên 263 học sinh THPT (p &lt; 0,001)</p>
+        <h2 class="room-title"><span class="line"><span>Chạm vào từng mắt xích.</span></span></h2>
+        <p class="guide-note" data-in>Chạm một vòng tròn để xem toàn bộ liên hệ của biến đó, hoặc bấm thẳng vào một sợi dây để đọc ý nghĩa cặp tương quan.</p>
+
+        <div class="placard" id="placard" aria-live="polite"></div>
+
+        <div class="Presets" data-in>
+          <span class="preset-cap">Lối tắt đọc mạch dữ liệu:</span>
+          <div class="preset-row">
+            <button class="chip-btn" type="button" id="btnPeakPair">Đỉnh tương quan r = 0,608</button>
+            <button class="chip-btn" type="button" id="btnTraceChain">Chạy thử chuỗi 5 biến</button>
+          </div>
+        </div>
+      </div>
+
+      <svg class="web" id="web" viewBox="0 0 680 640" role="img" aria-label="Sơ đồ năm biến nghiên cứu và mười hệ số tương quan Pearson"></svg>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       PHÒNG 4: CHIẾC GƯƠNG NĂM TRỤC
+       ====================================================================== -->
+  <section class="room" id="room-4" data-name="Chiếc gương năm trục" aria-label="Phòng 4, Chiếc gương năm trục">
+    <div class="mirror" id="mirrorAsk">
+      <p class="whisper">Phòng 4 — Tự phản chiếu ngắn trong 30 giây (không lưu dữ liệu đi đâu)</p>
+      <div class="mirror-bar">
+        <p class="mirror-count" id="mirrorCount">Câu 1 trên 5</p>
+        <button class="link-btn" id="mirrorBackQ" type="button" hidden>Sửa câu trước</button>
+      </div>
+      <p class="mirror-axis" id="mirrorAxis"></p>
+      <h2 class="mirror-q" id="mirrorQ" aria-live="polite"></h2>
+      <div class="scale" id="scale" role="group" aria-label="Chọn mức độ đúng với bạn từ 1 đến 5">
+        <button type="button" data-v="1"><span class="sc-n">1</span><span class="sc-l">Hiếm khi</span></button>
+        <button type="button" data-v="2"><span class="sc-n">2</span><span class="sc-l">Thỉnh thoảng</span></button>
+        <button type="button" data-v="3"><span class="sc-n">3</span><span class="sc-l">Đôi lúc</span></button>
+        <button type="button" data-v="4"><span class="sc-n">4</span><span class="sc-l">Khá thường</span></button>
+        <button type="button" data-v="5"><span class="sc-n">5</span><span class="sc-l">Rất đúng</span></button>
+      </div>
+    </div>
+
+    <div class="split mirror-result" id="mirrorRes" hidden>
+      <div class="shape-col">
+        <svg class="shape" id="shape" viewBox="0 0 620 500" role="img" aria-label="Hình dáng tự do năm trục so với trung bình 263 học sinh"></svg>
+        <p class="shape-hint">Chạm vào từng chấm tròn trên hình để so từng trục của bạn với trung bình mẫu N = 263.</p>
+      </div>
+      <div class="split-copy">
+        <p class="whisper">Bản phác thảo tự quan sát (giáo dục tâm lý, không phải chẩn đoán)</p>
+        <h2 class="room-title">
+          <span class="line"><span>Hình dáng</span></span>
+          <span class="line"><span>Tự do của bạn.</span></span>
+        </h2>
+        <div class="placard" id="resText"></div>
+        <button class="link-btn" id="redoMirror" type="button">Trả lời lại 5 câu</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       PHÒNG 5: TẤM THẺ NGHỈ NGƠI
+       ====================================================================== -->
+  <section class="room" id="room-5" data-name="Tấm thẻ nghỉ ngơi" aria-label="Phòng 5, Tấm thẻ nghỉ ngơi">
+    <div class="split card-split">
+      <div class="split-copy">
+        <p class="whisper" data-in>Phòng 5 — Mang một cam kết nhỏ rời khỏi màn hình (90,0% học sinh đánh giá cẩm nang hữu ích)</p>
+        <h2 class="room-title"><span class="line"><span id="cardTitle">Chọn một lời tự cho phép.</span></span></h2>
+
+        <div class="perms" id="perms" role="radiogroup" aria-label="Chọn lời tự cho phép">
+          <button type="button" role="radio" aria-checked="false" data-q="Hôm nay mình được phép dừng lại khi đã học đủ.">Hôm nay mình được phép dừng lại khi đã học đủ.</button>
+          <button type="button" role="radio" aria-checked="false" data-q="Tối nay mình được phép không đem mình so với bất kỳ ai.">Tối nay mình được phép không đem mình so với bất kỳ ai.</button>
+          <button type="button" role="radio" aria-checked="false" data-q="Mình được phép nghỉ ngơi trước khi cơ thể kiệt sức.">Mình được phép nghỉ ngơi trước khi cơ thể kiệt sức.</button>
+        </div>
+
+        <div class="card-fields">
+          <label class="name-field">
+            <span>Hoặc tự viết lời nhắc riêng của bạn (tối đa 90 ký tự)</span>
+            <input type="text" id="customQuote" maxlength="90" autocomplete="off" placeholder="Ví dụ: Mình học vì tò mò của riêng mình, không phải để đóng vai.">
+          </label>
+
+          <div class="field-row">
+            <label class="name-field">
+              <span>Tên hoặc biệt danh</span>
+              <input type="text" id="cardName" maxlength="24" autocomplete="off" placeholder="Không bắt buộc">
+            </label>
+            <div class="ritual-field">
+              <span>Một nhịp thực hành tối nay</span>
+              <div class="ritual-pills" id="ritualPills">
+                <button type="button" data-r="Tẩy trắng mục Đề xuất 5 phút" aria-pressed="false">Tẩy trắng đề xuất</button>
+                <button type="button" data-r="20 phút vùng không màn hình" aria-pressed="false">20 phút xa màn hình</button>
+                <button type="button" data-r="Ngủ trước 23:00 không áy náy" aria-pressed="false">Ngủ không áy náy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-actions">
+          <button class="btn-primary" id="stampBtn" type="button" disabled>Đóng dấu lưu niệm</button>
+          <button class="btn-ghost" id="saveBtn" type="button" hidden>Tải thẻ PNG (1080×1920)</button>
+        </div>
+      </div>
+
+      <div class="card-stage" id="cardStage">
+        <article class="ticket" id="ticket" aria-label="Xem trước tấm thẻ nghỉ ngơi">
+          <p class="t-top">Thẻ cho phép nghỉ ngơi</p>
+          <p class="t-quote" id="tQuote">Chọn hoặc viết một lời cho phép ở bên cạnh.</p>
+          <div class="t-meta">
+            <p class="t-ritual" id="tRitual"></p>
+            <p class="t-name" id="tName"></p>
+          </div>
+          <div class="stamp" id="stamp" aria-hidden="true">
+            <span class="stamp-in">Đã cho phép</span>
+            <span class="stamp-date" id="stampDate"></span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Thanh điều hướng dưới cùng: có thể bấm trực tiếp vào 5 vạch phòng -->
+<footer class="hud hud-bottom" id="hudBottom">
+  <p class="where" id="where"></p>
+  <nav class="ticks" id="ticks" aria-label="Chuyển nhanh giữa 5 phòng">
+    <button type="button" data-room="1" aria-label="Phòng 1: Chiếc lồng thuật toán"><span>1</span></button>
+    <button type="button" data-room="2" aria-label="Phòng 2: Kính soi Ngụy tín"><span>2</span></button>
+    <button type="button" data-room="3" aria-label="Phòng 3: Sợi dây cộng hưởng"><span>3</span></button>
+    <button type="button" data-room="4" aria-label="Phòng 4: Chiếc gương năm trục"><span>4</span></button>
+    <button type="button" data-room="5" aria-label="Phòng 5: Tấm thẻ nghỉ ngơi"><span>5</span></button>
+  </nav>
+  <div class="nav">
+    <button class="link-btn" id="prevBtn" type="button">Phòng trước</button>
+    <button class="link-btn link-btn-strong" id="nextBtn" type="button" disabled>Phòng tiếp theo</button>
+  </div>
+</footer>
+
+<!-- Tấm rèm mực chuyển cảnh -->
+<div class="curtain" id="curtain" aria-hidden="true">
+  <div class="curtain-inner">
+    <span class="curtain-kicker" id="curtainKicker"></span>
+    <p id="curtainText"></p>
+  </div>
+</div>
+
+<!-- Không gian Dấu lặng 60 giây (hơi thở 4-4-6 + âm mưa dịu) -->
+<div class="zen-modal" id="zenModal" hidden aria-hidden="true" role="dialog" aria-label="Không gian Dấu lặng 60 giây">
+  <div class="zen-top">
+    <span class="zen-brand">Dấu lặng — Vùng không phán xét</span>
+    <button class="link-btn" id="closeZen" type="button">Khép lại</button>
+  </div>
+  <div class="zen-center">
+    <div class="zen-circle-wrap">
+      <svg class="zen-svg" viewBox="0 0 260 260" aria-hidden="true">
+        <circle class="zen-ring-outer" cx="130" cy="130" r="112"/>
+        <circle class="zen-ring-breath" id="zenBreathCircle" cx="130" cy="130" r="64"/>
+      </svg>
+      <div class="zen-cue">
+        <span class="zen-phase" id="zenPhase">Hít vào chậm</span>
+        <span class="zen-sec num" id="zenSec">4</span>
+      </div>
+    </div>
+    <p class="zen-poem">Trong một phút này, bạn không cần tối ưu hóa thêm điều gì cả.</p>
+    <div class="zen-controls">
+      <button class="btn-zen" id="toggleRain" type="button" aria-pressed="false">Bật tiếng mưa rơi nhẹ</button>
+    </div>
+  </div>
+</div>
+
+<!-- Ngăn Hồ sơ Hội đồng -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="dossier" id="dossier" aria-label="Hồ sơ Hội đồng" aria-hidden="true">
+  <div class="dossier-head">
+    <h2>Hồ sơ Hội đồng</h2>
+    <button class="link-btn" id="closeDossier" type="button">Đóng</button>
+  </div>
+  <div class="dossier-body">
+    <p class="d-lead">Nghiên cứu hỗn hợp trên 263 học sinh THPT hợp lệ (thu về 300 phiếu, 20/09 – 22/10/2026), 38 mục đo nội dung + 1 câu kiểm tra chú ý, thang Likert 1–5; kết hợp phỏng vấn sâu 8 học sinh (HS01–HS08) và workshop thực nghiệm (N = 50).</p>
+
+    <h3>Bảng 1. Thống kê mô tả và độ tin cậy (N = 263)</h3>
+    <table>
+      <thead><tr><th>Biến nghiên cứu</th><th>M</th><th>SD</th><th>α</th></tr></thead>
+      <tbody>
+        <tr><td>B. Môi trường thuật toán MXH (7 câu)</td><td>3,52</td><td>0,63</td><td>0,78</td></tr>
+        <tr><td>C. So sánh xã hội và FOMO (6 câu)</td><td>3,10</td><td>0,74</td><td>0,76</td></tr>
+        <tr><td>D. Tự áp bức hiệu suất (8 câu)</td><td>3,06</td><td>0,69</td><td>0,79</td></tr>
+        <tr><td>E. Ngụy tín học đường (8 câu)</td><td>3,00</td><td>0,75</td><td>0,79</td></tr>
+        <tr><td>F. Kiệt sức học đường (9 câu)</td><td>2,95</td><td>0,67</td><td>0,77</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Bảng 2. Ma trận tương quan Pearson (p &lt; 0,001, hai phía)</h3>
+    <table>
+      <thead><tr><th>Cặp biến</th><th>r</th><th>Cặp biến</th><th>r</th></tr></thead>
+      <tbody>
+        <tr><td>B – C</td><td>0,450</td><td>C – E</td><td><strong>0,608</strong></td></tr>
+        <tr><td>B – D</td><td>0,417</td><td>C – F</td><td>0,481</td></tr>
+        <tr><td>B – E</td><td>0,460</td><td>D – E</td><td>0,517</td></tr>
+        <tr><td>B – F</td><td>0,432</td><td>D – F</td><td>0,440</td></tr>
+        <tr><td>C – D</td><td>0,591</td><td>E – F</td><td>0,564</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Bảng 3. Đánh giá sau Workshop thử nghiệm (N = 50)</h3>
+    <table>
+      <thead><tr><th>Tiêu chí đánh giá</th><th>M</th><th>Đồng thuận</th></tr></thead>
+      <tbody>
+        <tr><td>1. Nhận diện bẫy thuật toán &amp; FOMO</td><td>4,40</td><td>94,0%</td></tr>
+        <tr><td>2. Nhận thức áp lực tự bóc lột &amp; Ngụy tín</td><td>4,42</td><td>86,0%</td></tr>
+        <tr><td>3. Tính khả thi của “Tẩy trắng thuật toán”</td><td>4,18</td><td>86,0%</td></tr>
+        <tr><td>4. Cam kết áp dụng “Vùng không màn hình”</td><td>3,88</td><td>68,0%</td></tr>
+        <tr><td>5. Hình thức &amp; giá trị thực tế cẩm nang</td><td>4,40</td><td>90,0%</td></tr>
+      </tbody>
+    </table>
+
+    <p class="d-note">Giới hạn phương pháp &amp; đạo đức: Thiết kế cắt ngang chỉ phản ánh mối liên hệ tương quan, không khẳng định nhân quả hay vai trò trung gian. Toàn bộ dữ liệu ẩn danh. Sản phẩm phục vụ giáo dục tâm lý phòng ngừa học đường (Psychoeducation), không thay thế chẩn đoán lâm sàng.</p>
+
+    <h3>Ấn phẩm đính kèm</h3>
+    <ul class="d-links">
+      <li><a href="downloads/Bao_Cao_NCKH_V12_15Trang.pdf" download>Báo cáo kết quả nghiên cứu (PDF)</a></li>
+      <li><a href="downloads/So_Tay_Tu_Do_Xac_Thuc_Ban_In.pdf" download>Sổ tay Tự do xác thực — bản in (PDF)</a></li>
+      <li><a href="downloads/Kich_Ban_Workshop_Chuan_Hoa.docx" download>Kịch bản Workshop 45 phút chuẩn hóa (DOCX)</a></li>
+    </ul>
+  </div>
+</aside>
+
+<noscript><p style="padding:2rem">Triển lãm tương tác này cần bật JavaScript trên trình duyệt.</p></noscript>
+</body>
+</html>
